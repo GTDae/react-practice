@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import AddItem from './AddItem.js';
-import PackingList from './PackingList.js';
+import AddItem from './AddItem.jsx';
+import PackingList from './PackingList.jsx';
 
 let nextId = 3;
 const initialItems = [
@@ -11,11 +11,13 @@ const initialItems = [
 
 export default function TravelPlan() {
   const [items, setItems] = useState(initialItems);
-  const [total, setTotal] = useState(3);
-  const [packed, setPacked] = useState(1);
+
+  // Both counts can be worked out from items, so neither is state. Kept as
+  // state they went wrong: deleting a packed item never lowered packed.
+  const total = items.length;
+  const packed = items.filter(item => item.packed).length;
 
   function handleAddItem(title) {
-    setTotal(total + 1);
     setItems([
       ...items,
       {
@@ -27,11 +29,6 @@ export default function TravelPlan() {
   }
 
   function handleChangeItem(nextItem) {
-    if (nextItem.packed) {
-      setPacked(packed + 1);
-    } else {
-      setPacked(packed - 1);
-    }
     setItems(items.map(item => {
       if (item.id === nextItem.id) {
         return nextItem;
@@ -42,7 +39,6 @@ export default function TravelPlan() {
   }
 
   function handleDeleteItem(itemId) {
-    setTotal(total - 1);
     setItems(
       items.filter(item => item.id !== itemId)
     );

@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { initialLetters } from './data.js';
-import Letter from './Letter.js';
+import Letter from './Letter.jsx';
 
 export default function MailClient() {
   const [letters, setLetters] = useState(initialLetters);
-  const [highlightedLetter, setHighlightedLetter] = useState(null);
+  // Hold the id, not the letter object. Starring makes a new object for
+  // that letter, so a stored copy of the old object stopped matching.
+  const [highlightedId, setHighlightedId] = useState(null);
 
-  function handleHover(letter) {
-    setHighlightedLetter(letter);
+  function handleHover(letterId) {
+    setHighlightedId(letterId);
   }
 
   function handleStar(starred) {
@@ -32,7 +34,7 @@ export default function MailClient() {
             key={letter.id}
             letter={letter}
             isHighlighted={
-              letter === highlightedLetter
+              letter.id === highlightedId
             }
             onHover={handleHover}
             onToggleStar={handleStar}

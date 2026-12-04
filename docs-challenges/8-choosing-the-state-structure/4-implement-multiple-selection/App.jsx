@@ -1,16 +1,24 @@
 import { useState } from 'react';
 import { letters } from './data.js';
-import Letter from './Letter.js';
+import Letter from './Letter.jsx';
 
 export default function MailClient() {
-  const [selectedId, setSelectedId] = useState(null);
+  // A Set of ids. The count is worked out from it, not stored.
+  const [selectedIds, setSelectedIds] = useState(
+    new Set()
+  );
 
-  // TODO: allow multiple selection
-  const selectedCount = 1;
+  const selectedCount = selectedIds.size;
 
   function handleToggle(toggledId) {
-    // TODO: allow multiple selection
-    setSelectedId(toggledId);
+    // Copy the Set first. State is never changed in place.
+    const nextIds = new Set(selectedIds);
+    if (nextIds.has(toggledId)) {
+      nextIds.delete(toggledId);
+    } else {
+      nextIds.add(toggledId);
+    }
+    setSelectedIds(nextIds);
   }
 
   return (
@@ -22,8 +30,7 @@ export default function MailClient() {
             key={letter.id}
             letter={letter}
             isSelected={
-              // TODO: allow multiple selection
-              letter.id === selectedId
+              selectedIds.has(letter.id)
             }
             onToggle={handleToggle}
           />

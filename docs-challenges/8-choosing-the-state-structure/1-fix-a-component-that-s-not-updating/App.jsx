@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import Clock from './Clock.js';
+import Clock from './Clock.jsx';
 
 function useTime() {
   const [time, setTime] = useState(() => new Date());
