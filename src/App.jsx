@@ -6,6 +6,7 @@ import Rendering from "./components/Rendering.jsx";
 import Keys from "./components/Keys.jsx";
 import Person from "./components/Person.jsx";
 import Effects from "./components/Effects.jsx";
+import Lifecycle from "./components/Lifecycle.jsx";
 
 // App is the parent of every other component on the page.
 function App() {
@@ -19,6 +20,7 @@ function App() {
       <Keys />
       <Person />
       <Effects />
+      <Lifecycle />
     </>
   );
 }
