@@ -2,6 +2,11 @@ function Item({ name, importance }) {
   return (
     <li className="item">
       {name}
+      {/* importance > 0, not just importance. A bare 0 on the left of && would be rendered. */}
+      {importance > 0 && ' '}
+      {importance > 0 &&
+        <i>(Importance: {importance})</i>
+      }
     </li>
   );
 }
