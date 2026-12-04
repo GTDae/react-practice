@@ -1,0 +1,23 @@
+/* A CSS Module. The class names here are local to whichever file imports
+   this one. At build time .frame becomes something like _frame_x7d2k_1, so
+   it cannot clash with a .frame anywhere else in the app. */
+.frame {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+}
+
+.frame img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.error {
+  color: var(--red);
+}
