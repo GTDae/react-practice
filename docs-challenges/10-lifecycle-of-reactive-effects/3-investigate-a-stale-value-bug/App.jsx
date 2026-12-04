@@ -4,17 +4,20 @@ export default function App() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [canMove, setCanMove] = useState(true);
 
-  function handleMove(e) {
-    if (canMove) {
-      setPosition({ x: e.clientX, y: e.clientY });
-    }
-  }
-
+  // The empty array was a lie hidden by the linter comment. The listener was
+  // attached once and kept the first render's canMove for ever. With the
+  // handler inside the Effect and canMove declared, a fresh listener that
+  // sees the new value replaces the old one each time canMove changes.
   useEffect(() => {
+    function handleMove(e) {
+      if (canMove) {
+        setPosition({ x: e.clientX, y: e.clientY });
+      }
+    }
+
     window.addEventListener('pointermove', handleMove);
     return () => window.removeEventListener('pointermove', handleMove);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [canMove]);
 
   return (
     <>

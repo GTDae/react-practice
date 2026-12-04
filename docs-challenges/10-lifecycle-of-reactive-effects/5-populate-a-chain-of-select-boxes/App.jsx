@@ -22,6 +22,28 @@ export default function Page() {
     }
   }, []);
 
+  // A second, separate Effect, because it follows a different thing: the
+  // chosen planet. ignore stops a slow answer for an old planet from
+  // overwriting the list for the new one.
+  useEffect(() => {
+    if (planetId === '') {
+      // Nothing is selected until the planets have loaded.
+      return;
+    }
+
+    let ignore = false;
+    fetchData('/planets/' + planetId + '/places').then(result => {
+      if (!ignore) {
+        console.log('Fetched a list of places on "' + planetId + '".');
+        setPlaceList(result);
+        setPlaceId(result[0].id); // Select the first place
+      }
+    });
+    return () => {
+      ignore = true;
+    }
+  }, [planetId]);
+
   return (
     <>
       <label>

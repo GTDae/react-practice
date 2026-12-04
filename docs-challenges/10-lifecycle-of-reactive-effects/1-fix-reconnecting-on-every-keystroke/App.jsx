@@ -10,7 +10,9 @@ function ChatRoom({ roomId }) {
     const connection = createConnection(serverUrl, roomId);
     connection.connect();
     return () => connection.disconnect();
-  });
+    // With no array the Effect ran after every render, and typing renders.
+    // roomId is the only changing value the Effect reads.
+  }, [roomId]);
 
   return (
     <>

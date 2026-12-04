@@ -8,9 +8,14 @@ export default function App() {
     function handleMove(e) {
       setPosition({ x: e.clientX, y: e.clientY });
     }
+    // The Effect cannot sit inside an if, but an if can sit inside it.
+    // When canMove is false there is nothing to listen for.
+    if (!canMove) {
+      return;
+    }
     window.addEventListener('pointermove', handleMove);
     return () => window.removeEventListener('pointermove', handleMove);
-  }, []);
+  }, [canMove]);
 
   return (
     <>

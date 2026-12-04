@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import ChatRoom from './ChatRoom.js';
+import ChatRoom from './ChatRoom.jsx';
 import {
   createEncryptedConnection,
   createUnencryptedConnection,

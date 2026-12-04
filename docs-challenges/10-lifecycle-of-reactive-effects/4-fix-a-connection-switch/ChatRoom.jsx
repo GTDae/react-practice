@@ -5,8 +5,9 @@ export default function ChatRoom({ roomId, createConnection }) {
     const connection = createConnection(roomId);
     connection.connect();
     return () => connection.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [roomId]);
+    // createConnection is a prop, so it can change. Leaving it out meant the
+    // checkbox did nothing until the room changed as well.
+  }, [roomId, createConnection]);
 
   return <h1>Welcome to the {roomId} room!</h1>;
 }
