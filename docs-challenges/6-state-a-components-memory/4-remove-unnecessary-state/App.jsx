@@ -1,10 +1,8 @@
-import { useState } from 'react';
-
 export default function FeedbackForm() {
-  const [name, setName] = useState('');
-
   function handleClick() {
-    setName(prompt('What is your name?'));
+    // The name is only needed inside this one click. Nothing on the page
+    // shows it, so it does not need to survive a render. A plain variable does.
+    const name = prompt('What is your name?');
     alert(`Hello, ${name}!`);
   }
 
