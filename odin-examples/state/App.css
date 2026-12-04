@@ -35,3 +35,10 @@
   outline: 5px solid #000;
   background-color: #fff;
 }
+
+.App .count {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+}

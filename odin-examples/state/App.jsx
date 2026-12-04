@@ -5,9 +5,14 @@ const COLORS = ['pink', 'green', 'blue', 'yellow', 'purple'];
 
 function App() {
   const [backgroundColor, setBackgroundColor] = useState(COLORS[0]);
+  // A second piece of state is a second useState call.
+  const [changeCount, setChangeCount] = useState(0);
 
   const onButtonClick = (color) => () => {
+    // Clicking the colour that is already showing is not a change.
+    if (color === backgroundColor) return;
     setBackgroundColor(color);
+    setChangeCount(changeCount + 1);
   };
 
   return (
@@ -27,6 +32,7 @@ function App() {
           {color}
         </button>
       ))}
+      <p className="count">Background colour changes: {changeCount}</p>
     </div>
   );
 }
