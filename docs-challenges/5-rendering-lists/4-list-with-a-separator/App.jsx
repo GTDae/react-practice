@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+
 const poem = {
   lines: [
     'I write, erase, rewrite',
@@ -9,10 +11,14 @@ const poem = {
 export default function Poem() {
   return (
     <article>
+      {/* Each line returns two elements, so they need a wrapper that can
+          take a key. The short <> form cannot, the long Fragment form can.
+          Indexes are fine as keys here: a poem's lines never reorder. */}
       {poem.lines.map((line, index) =>
-        <p key={index}>
-          {line}
-        </p>
+        <Fragment key={index}>
+          {index > 0 && <hr />}
+          <p>{line}</p>
+        </Fragment>
       )}
     </article>
   );
