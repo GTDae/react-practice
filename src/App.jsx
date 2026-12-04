@@ -5,6 +5,7 @@ import PropsDemo from "./components/PropsDemo.jsx";
 import Rendering from "./components/Rendering.jsx";
 import Keys from "./components/Keys.jsx";
 import Person from "./components/Person.jsx";
+import Effects from "./components/Effects.jsx";
 
 // App is the parent of every other component on the page.
 function App() {
@@ -17,6 +18,7 @@ function App() {
       <Rendering />
       <Keys />
       <Person />
+      <Effects />
     </>
   );
 }
