@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
-import Chat from './Chat.js';
-import ContactList from './ContactList.js';
+import Chat from './Chat.jsx';
+import ContactList from './ContactList.jsx';
 import { initialState, messengerReducer } from './messengerReducer';
 
 export default function Messenger() {

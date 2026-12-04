@@ -14,7 +14,17 @@ export default function Chat({contact, message, dispatch}) {
         }}
       />
       <br />
-      <button>Send to {contact.email}</button>
+      <button
+        onClick={() => {
+          alert(`Sending "${message}" to ${contact.email}`);
+          // The alert is a side effect, so it stays here in the handler.
+          // The reducer only works out the next state.
+          dispatch({
+            type: 'sent_message',
+          });
+        }}>
+        Send to {contact.email}
+      </button>
     </section>
   );
 }
