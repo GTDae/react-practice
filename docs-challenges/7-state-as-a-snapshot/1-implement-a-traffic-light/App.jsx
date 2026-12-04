@@ -5,6 +5,9 @@ export default function TrafficLight() {
 
   function handleClick() {
     setWalk(!walk);
+    // Before or after setWalk makes no difference. walk is this render's
+    // snapshot and setWalk only asks for the next render.
+    alert(walk ? 'Stop is next' : 'Walk is next');
   }
 
   return (
