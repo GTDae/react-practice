@@ -9,7 +9,7 @@ const person = {
 export default function TodoList() {
   return (
     <div style={person.theme}>
-      <h1>{person}'s Todos</h1>
+      <h1>{person.name}'s Todos</h1>
       <img
         className="avatar"
         src="https://react.dev/images/docs/scientists/7vQD0fPs.jpg"
