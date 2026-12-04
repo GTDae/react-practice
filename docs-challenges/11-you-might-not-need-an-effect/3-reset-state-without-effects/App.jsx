@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import ContactList from './ContactList.js';
-import EditContact from './EditContact.js';
+import ContactList from './ContactList.jsx';
+import EditContact from './EditContact.jsx';
 
 export default function ContactManager() {
   const [
@@ -34,7 +34,11 @@ export default function ContactManager() {
         onSelect={id => setSelectedId(id)}
       />
       <hr />
+      {/* A different key for each contact. Picking another contact makes
+          React build a fresh form, so its state starts from the new
+          contact with no Effect and no flash of the old values. */}
       <EditContact
+        key={selectedId}
         savedContact={selectedContact}
         onSave={handleSave}
       />

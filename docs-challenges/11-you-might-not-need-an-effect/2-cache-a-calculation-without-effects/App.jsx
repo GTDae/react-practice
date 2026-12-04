@@ -1,20 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { initialTodos, createTodo, getVisibleTodos } from './todos.js';
 
 export default function TodoList() {
   const [todos, setTodos] = useState(initialTodos);
   const [showActive, setShowActive] = useState(false);
-  const [text, setText] = useState('');
-  const [visibleTodos, setVisibleTodos] = useState([]);
-
-  useEffect(() => {
-    setVisibleTodos(getVisibleTodos(todos, showActive));
-  }, [todos, showActive]);
-
-  function handleAddClick() {
-    setText('');
-    setTodos([...todos, createTodo(text)]);
-  }
+  // Worked out while rendering. No state, no Effect.
+  const visibleTodos = getVisibleTodos(todos, showActive);
 
   return (
     <>
@@ -26,10 +17,7 @@ export default function TodoList() {
         />
         Show only active todos
       </label>
-      <input value={text} onChange={e => setText(e.target.value)} />
-      <button onClick={handleAddClick}>
-        Add
-      </button>
+      <NewTodo onAdd={newTodo => setTodos([...todos, newTodo])} />
       <ul>
         {visibleTodos.map(todo => (
           <li key={todo.id}>
@@ -37,6 +25,27 @@ export default function TodoList() {
           </li>
         ))}
       </ul>
+    </>
+  );
+}
+
+// The less obvious answer from the hint. The text being typed now lives in
+// this small component, so a keystroke renders only NewTodo. TodoList does
+// not render, and getVisibleTodos is not called.
+function NewTodo({ onAdd }) {
+  const [text, setText] = useState('');
+
+  function handleAddClick() {
+    setText('');
+    onAdd(createTodo(text));
+  }
+
+  return (
+    <>
+      <input value={text} onChange={e => setText(e.target.value)} />
+      <button onClick={handleAddClick}>
+        Add
+      </button>
     </>
   );
 }
